@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platform Under Pressure — Hai Nam Nguyen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2f5a;
+    --navy-dark: #0f1e3c;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --cream: #f8f5ee;
+    --warm-white: #fdfbf7;
+    --text-dark: #1a1a2e;
+    --text-mid: #3a3a5a;
+    --text-light: #6b7a99;
+    --border: #e0d8c8;
+    --accent-red: #8b2020;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.75;
+    font-size: 17px;
+  }
+
+  /* ── COVER ── */
+  #cover {
+    min-height: 100vh;
+    background: var(--navy-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 10vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-rule {
+    width: 60px; height: 3px;
+    background: var(--gold);
+    margin-bottom: 32px;
+    animation: expandRule 1s ease forwards;
+  }
+
+  @keyframes expandRule {
+    from { width: 0; }
+    to { width: 60px; }
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    max-width: 800px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .cover-subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 48px;
+    max-width: 680px;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .cover-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+
+  .cover-meta span {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+  }
+
+  .cover-meta strong {
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+  }
+
+  .cover-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeUp 1s ease 1s both;
+    cursor: pointer;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.6), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--navy);
+    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-brand {
+    padding: 0 28px 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .sidebar-brand-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .sidebar-brand-sub {
+    font-size: 0.75rem;
+    color: var(--gold);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .sidebar-nav {
+    padding: 24px 0;
+    flex: 1;
+  }
+
+  .nav-section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    padding: 16px 28px 6px;
+    font-weight: 600;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 9px 28px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+    line-height: 1.4;
+  }
+
+  .nav-link:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.05);
+    border-left-color: var(--gold);
+  }
+
+  .nav-link.active {
+    color: var(--gold);
+    border-left-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  .sidebar-keywords {
+    padding: 20px 28px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .keyword-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .keyword-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .keyword-tag {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    background: var(--warm-white);
+    padding: 64px 72px;
+    min-height: 100vh;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    margin-bottom: 72px;
+    padding-bottom: 72px;
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section:last-child {
+    border-bottom: none;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 28px;
+    font-weight: 700;
+  }
+
+  .subsection-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--navy);
+    margin: 40px 0 16px;
+    font-weight: 600;
+    padding-left: 16px;
+    border-left: 3px solid var(--gold);
+  }
+
+  p {
+    margin-bottom: 20px;
+    color: var(--text-dark);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    margin: 36px 0;
+    padding: 28px 36px;
+    background: var(--navy);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pull-quote::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .pull-quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.92);
+    line-height: 1.65;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 12px !important;
+  }
+
+  .pull-quote-source {
+    font-size: 0.8rem;
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0 !important;
+  }
+
+  /* ── FRAMEWORK CARDS ── */
+  .framework-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 28px 0;
+  }
+
+  .framework-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    padding: 24px;
+    border-radius: 2px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .framework-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,47,90,0.08);
+  }
+
+  .framework-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .framework-card-source {
+    font-size: 0.75rem;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .framework-card p {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  /* ── PROVISION CLUSTERS ── */
+  .cluster {
+    margin: 28px 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .cluster-header {
+    background: var(--navy);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .cluster-header:hover { background: var(--navy-dark); }
+
+  .cluster-badge {
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .cluster-title {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .cluster-toggle {
+    color: var(--gold);
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+  }
+
+  .cluster-toggle.open { transform: rotate(180deg); }
+
+  .cluster-body {
+    padding: 24px;
+    background: #fff;
+    display: none;
+  }
+
+  .cluster-body.open { display: block; }
+
+  .provision-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .provision-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .provision-ref {
+    font-size: 0.72rem;
+    color: var(--gold);
+    font-weight: 700;
+    white-space: nowrap;
+    background: rgba(201,168,76,0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    height: fit-content;
+    margin-top: 2px;
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+
+  .provision-text {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  /* ── DATA CHART ── */
+  .chart-container {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    margin: 28px 0;
+  }
+
+  .chart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .chart-note {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .bar-label {
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    width: 55px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 28px;
+    background: var(--cream);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--navy);
+    border-radius: 2px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    position: relative;
+  }
+
+  .bar-fill.decree-period {
+    background: linear-gradient(90deg, var(--navy), var(--gold));
+  }
+
+  .bar-value {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .chart-decree-marker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .decree-marker-line {
+    width: 24px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .decree-marker-text {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  /* ── SUGGESTION CARDS ── */
+  .suggestions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 28px 0;
+  }
+
+  .suggestion-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .suggestion-card:hover {
+    box-shadow: 0 6px 20px rgba(26,47,90,0.08);
+  }
+
+  .suggestion-header {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .suggestion-number {
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 70px;
+  }
+
+  .suggestion-title-wrap {
+    background: var(--navy);
+    flex: 1;
+    padding: 20px 24px 20px 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .suggestion-title {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .suggestion-body {
+    padding: 20px 24px;
+  }
+
+  .suggestion-body p {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  .suggestion-source {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── LIMITATION CALLOUT ── */
+  .limitation-box {
+    background: rgba(139,32,32,0.05);
+    border: 1px solid rgba(139,32,32,0.2);
+    border-left: 3px solid var(--accent-red);
+    padding: 20px 24px;
+    margin: 20px 0;
+    border-radius: 2px;
+  }
+
+  .limitation-box p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    margin-bottom: 0;
+    line-height: 1.7;
+  }
+
+  /* ── ACTORS TABLE ── */
+  .actors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .actor-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--navy);
+    padding: 20px;
+    border-radius: 2px;
+    text-align: center;
+  }
+
+  .actor-icon {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+
+  .actor-role {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .actor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  /* ── REFERENCE LIST ── */
+  .reference-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .reference-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+    padding-left: 24px;
+    text-indent: -24px;
+  }
+
+  .reference-item:last-child { border-bottom: none; }
+
+  .reference-item a {
+    color: var(--navy);
+    word-break: break-all;
+  }
+
+  /* ── INLINE CITATION ── */
+  cite {
+    font-style: normal;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.88em;
+  }
+
+  /* ── FIGURE CAPTION ── */
+  .figure-block {
+    margin: 28px 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 4px;
+  }
+
+  .figure-label {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .figure-caption {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .figure-note {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── TOOLTIP ── */
+  .tooltip-wrap {
+    position: relative;
+    display: inline;
+    border-bottom: 1px dashed var(--gold);
+    cursor: help;
+    color: inherit;
+  }
+
+  .tooltip-box {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--navy-dark);
+    color: rgba(255,255,255,0.9);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    padding: 10px 14px;
+    border-radius: 4px;
+    width: 240px;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    font-style: normal;
+    font-weight: 400;
+    pointer-events: none;
+  }
+
+  .tooltip-box::after {
+    content: '';
+    position: absolute;
+    top: 100%; left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--navy-dark);
+  }
+
+  .tooltip-wrap:hover .tooltip-box { display: block; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar {
+      position: relative;
+      height: auto;
+      flex-direction: row;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+    .main { padding: 40px 24px; }
+    .framework-grid, .actors-grid { grid-template-columns: 1fr; }
+    .bar-label { width: 40px; font-size: 0.72rem; }
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    z-index: 1000;
+    transition: width 0.1s;
+    width: 0%;
+  }
+
+  /* ── BACK TO TOP ── */
+  #back-top {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    background: var(--navy);
+    color: var(--gold);
+    border: none;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+  }
+
+  #back-top.visible { opacity: 1; }
+  #back-top:hover { transform: translateY(-2px); }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- COVER -->
+<section id="cover" onclick="document.querySelector('.layout').scrollIntoView({behavior:'smooth'})">
+  <div class="cover-rule"></div>
+  <h1 class="cover-title">Platform Under Pressure</h1>
+  <p class="cover-subtitle">Navigating Facebook in Vietnam's Evolving Regulatory Landscape under Decree 147</p>
+  <div class="cover-meta">
+    <span><strong>Hai Nam Nguyen</strong></span>
+    <span>Teachers College, Columbia University</span>
+    <span>MSTU4020: Social and Communicative Aspects of the Internet</span>
+    <span>Instructed by Dr. Mario Khreiche &nbsp;·&nbsp; Final Project</span>
+  </div>
+  <div class="cover-scroll">
+    <span>Read</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-title">Platform Under Pressure</div>
+      <div class="sidebar-brand-sub">Hai Nam Nguyen · 2026</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Sections</div>
+      <a href="#intro" class="nav-link active">Introduction</a>
+      <a href="#case-study" class="nav-link">Case Study Identification</a>
+      <a href="#medium" class="nav-link">Medium Justification</a>
+      <a href="#regulatory" class="nav-link">Regulatory Landscape</a>
+      <a href="#compliance" class="nav-link">Facebook's Compliance</a>
+      <a href="#user-behavior" class="nav-link">User Behavior & Suggestions</a>
+      <a href="#reflection" class="nav-link">Reflection</a>
+      <a href="#references" class="nav-link">References</a>
+    </div>
+    <div class="sidebar-keywords">
+      <div class="keyword-label">Keywords</div>
+      <div class="keyword-tags">
+        <span class="keyword-tag">platforms</span>
+        <span class="keyword-tag">content moderation</span>
+        <span class="keyword-tag">regulations</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- INTRODUCTION -->
+    <section id="intro" class="section">
+      <h2 class="section-title">Setting the Scene</h2>
+
+      <p>December 25, 2024 marked a pivotal moment in Vietnam's internet landscape and regulatory history, with Decree 147 coming into effect, requiring major social media platforms to conform to the country's regulatory requirements. These include compulsory user verification, local data storage, on-demand data disclosure, and 24-hour illegal content removal. In a country where nearly 65 million people use Facebook <cite>(Voice of America, 2024b)</cite>, Decree 147 has garnered significant attention at both the domestic and global levels, particularly regarding its implications for platform content moderation and user behavior.</p>
+
+      <div class="pull-quote">
+        <p class="pull-quote-text">"One of the most appealing features recently implemented by Facebook in Vietnam was anonymous commenting. This reduced personal attacks and encouraged users to express their opinions. Decree 147's user verification, however, might raise concerns about the compatibility between the service provider and the regulatory authority."</p>
+        <p class="pull-quote-source">— Hoài Thanh, administrator of a Facebook group with 2 million+ members [author's translation] <cite>(Thanh Niên, 2024)</cite></p>
+      </div>
+
+      <p>Internationally, analysts argued that given Vietnam's significant market size, there was little incentive for Facebook to resist the decree and risk its operation in the country <cite>(Voice of America, 2024a)</cite>. Rather than assessing Decree 147 through a political lens, this paper examines the implications of Decree 147 for Facebook's content moderation practices and user behavior.</p>
+    </section>
+
+    <!-- CASE STUDY IDENTIFICATION -->
+    <section id="case-study" class="section">
+      <h2 class="section-title">Defining the Case</h2>
+
+      <p>Decree 147 is a comprehensive regulatory framework for Vietnam's entire internet ecosystem, governing a wide range of areas, such as online gaming, data centers, public internet access points, and domain names <cite>(Government of Vietnam, 2024)</cite>. This case study, however, is bounded by the decree's core provisions for social media platforms between its enactment in December 2024 and April 2025, with an emphasis on Facebook given its dominance as the country's primary social media platform.</p>
+
+      <p>Interestingly, Facebook had rolled out an anonymous commenting feature a few months prior to the decree, with the aim of enhancing user privacy <cite>(Vietnam.vn, 2024)</cite>. While this feature helped users maintain anonymity when interacting with others in community groups, it stood in direct tension with Decree 147's requirement for user verification. This tension serves as an entry point for this case study.</p>
+
+      <div class="actors-grid">
+        <div class="actor-card">
+          <div class="actor-icon">🏛️</div>
+          <div class="actor-role">Regulator</div>
+          <div class="actor-name">Vietnamese Government</div>
+        </div>
+        <div class="actor-card">
+          <div class="actor-icon">📱</div>
+          <div class="actor-role">Platform</div>
+          <div class="actor-name">Facebook</div>
+        </div>
+        <div class="actor-card">
+          <div class="actor-icon">👥</div>
+          <div class="actor-role">Affected Population</div>
+          <div class="actor-name">Vietnamese Facebook Users</div>
+        </div>
+      </div>
+
+      <p>Drawing on legal documents from the Vietnamese government, local and international news, and theoretical frameworks — such as <span class="tooltip-wrap">digital sovereignty<span class="tooltip-box">A state's assertion of control over digital platforms, infrastructure, and data within its territorial boundaries (Su & Tang, 2023).</span></span>, <span class="tooltip-wrap">platform neutrality<span class="tooltip-box">The contested idea that platforms mediate content without editorial bias — Su & Tang (2023) argue complete neutrality is "an illusion in practice."</span></span>, and the <span class="tooltip-wrap">chilling effect<span class="tooltip-box">The deterrence of lawful behavior through awareness of surveillance or potential legal consequences (Schauer, 1978, as cited in Penney, 2017).</span></span> — this case study aims to offer insights into how platform compliance behavior and user conduct may be shaped by state pressure, with the aim of suggesting how Vietnamese users can better navigate the platform in the evolving digital landscape.</p>
+    </section>
+
+    <!-- MEDIUM JUSTIFICATION -->
+    <section id="medium" class="section">
+      <h2 class="section-title">Why an Analytical Report?</h2>
+
+      <p>The medium chosen for this case study is an analytical report, which examines and synthesizes multiple sources — ranging from legal documents to academic papers — into structured arguments about Decree 147's implications for Facebook's content moderation practices and user behavior. Compared to other formats, such as a podcast or video essay, a written analysis better accommodates direct citations and quotations required for precisely applying theoretical frameworks and developing evidence-based arguments. Furthermore, both researchers and Vietnamese Facebook users can benefit from this highly structured format, enabling them to analyze the complex regulatory shifts and apply the report's recommendations for navigating the platform.</p>
+    </section>
+
+    <!-- REGULATORY LANDSCAPE -->
+    <section id="regulatory" class="section">
+      <h2 class="section-title">A Decade of Tightening</h2>
+
+      <p>This section aims to contextualize the evolution of Vietnam's internet regulatory framework, which represents the culmination of more than a decade of progression towards increased state oversight of social media. Beginning with earlier regulatory frameworks, this section then examines the core provisions of Decree 147 for social media.</p>
+
+      <h3 class="subsection-title">Early Regulatory Foundations</h3>
+
+      <p>Decree 72 on "the Management, Provision and Use of Internet Services and Online Information" laid the groundwork for this development, with core provisions for social media covering prohibited content, restrictions on user expression, cross-border platform obligations, account verification, and content removal <cite>(Government of Vietnam, 2013)</cite>. Despite being foundational, Decree 72 carried several major limitations, one of which was evident in Article 25, Clause 9. This clause required social network providers to ensure that only users who "sufficiently and accurately provide their personal information" <cite>(Government of Vietnam, 2013, Article 25, Clause 9)</cite> were allowed to create a personal profile or page. This clause, however, did not specify how platforms would verify the accuracy of the provided information.</p>
+
+      <p>Article 22 also highlighted another limitation regarding cross-border compliance for foreign platforms. While these organizations were required to "comply with Vietnam's relevant laws" <cite>(Government of Vietnam, 2013, Article 22, Clause 1)</cite>, the specifics of such compliance were left to be determined by the Ministry of Information and Communications <cite>(Government of Vietnam, 2013, Article 22, Clause 2)</cite>. This absence of implementation guidelines created a vague regulatory environment, where foreign platforms like Facebook faced only minimal enforceable obligations in practice.</p>
+
+      <p>These limitations were partially addressed with the enactment of the Cybersecurity Law in 2018. While the exact technical method for authentication was still not stipulated, Article 26, Clause 2(a) required platforms to verify user information at registration and provide that information to authorities upon written request <cite>(Government of Vietnam, 2018)</cite>. Although this law introduced more explicit obligations for cross-border platforms by mandating local data storage and a local physical presence <cite>(Government of Vietnam, 2018, Article 26, Clause 3)</cite>, it did not specify metrics to determine which platforms needed to comply. Despite significant improvements, the lack of technical specification for user verification and quantifiable metrics for cross-border compliance in the Cybersecurity Law left room for further regulatory development.</p>
+
+      <h3 class="subsection-title">Core Provisions of Decree 147 for Social Media</h3>
+
+      <p>Decree 147 effectively addresses the technical gaps identified in the earlier regulatory frameworks. The following provisions are organized by their primary focus — user-facing obligations and platform-facing obligations.</p>
+
+      <!-- Cluster 1 -->
+      <div class="cluster">
+        <div class="cluster-header" onclick="toggleCluster(this)">
+          <span class="cluster-badge">Cluster 1</span>
+          <span class="cluster-title">User-Facing: Verification Requirement</span>
+          <span class="cluster-toggle">▾</span>
+        </div>
+        <div class="cluster-body open">
+          <div class="provision-item">
+            <span class="provision-ref">Art. 23, Cl. 3(e)</span>
+            <p class="provision-text">Foreign platforms are obligated to "verify user accounts via Vietnamese phone numbers" or "via personal identification numbers" if users "do not have any Vietnamese phone numbers." This clause functionally eliminates anonymous participation — unverified accounts cannot post or share information.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cluster 2 -->
+      <div class="cluster" style="margin-top:16px;">
+        <div class="cluster-header" onclick="toggleCluster(this)">
+          <span class="cluster-badge">Cluster 2</span>
+          <span class="cluster-title">Platform-Facing: Storage, Disclosure, and Removal</span>
+          <span class="cluster-toggle">▾</span>
+        </div>
+        <div class="cluster-body open">
+          <div class="provision-item">
+            <span class="provision-ref">Art. 23, Cl. 3 & 3(dd)</span>
+            <p class="provision-text">Cross-border platforms with 100,000+ regular visits from Vietnam per month must store Vietnamese user information locally and provide that data to authorities upon request.</p>
+          </div>
+          <div class="provision-item">
+            <span class="provision-ref">Art. 23, Cl. 5(b)</span>
+            <p class="provision-text">A strict 24-hour window applies for removing illegal content and suspending repeated violators upon electronic or written government requests. Suspension applies to accounts, pages, groups, and channels posting illegal content at least 5 times within 30 days or 10 times within 90 days — duration of 7 to 30 days.</p>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:24px;">Collectively, these provisions establish the regulatory framework that shapes how social media platforms operate in Vietnam. The following sections will analyze the implications of Decree 147 on Facebook's compliance behavior and how Vietnamese users modify their behavior to navigate the platform.</p>
+    </section>
+
+    <!-- FACEBOOK'S COMPLIANCE BEHAVIOR -->
+    <section id="compliance" class="section">
+      <h2 class="section-title">Proactive Compliance Under State Pressure</h2>
+
+      <p>In 2025, 8,410 pieces of content — including posts, pages, groups, comments, and profiles — were restricted on Facebook in compliance with Vietnamese law, representing an almost three-fold increase compared to 2022 <cite>(Meta, 2025a)</cite>. The steady and considerable rise in content restriction during this period suggests that compliance pressure may have already accelerated before Decree 147 became effective in December 2024.</p>
+
+      <!-- BAR CHART -->
+      <div class="chart-container">
+        <div class="chart-title">Figure 2 — Facebook Content Restrictions in Vietnam (2022–2025)</div>
+        <div class="chart-note">Annual volume of content restricted by Facebook in Vietnam. Source: Meta Transparency Center (2025a).</div>
+        <div class="bar-chart" id="bar-chart">
+          <div class="bar-row">
+            <span class="bar-label">2022</span>
+            <div class="bar-track"><div class="bar-fill" data-width="25" style="background:var(--text-light)"><span class="bar-value">2,104</span></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">2023</span>
+            <div class="bar-track"><div class="bar-fill" data-width="57" style="background:var(--text-light)"><span class="bar-value">4,810</span></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">2024</span>
+            <div class="bar-track"><div class="bar-fill" data-width="92" style="background:var(--navy)"><span class="bar-value">7,800</span></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">2025</span>
+            <div class="bar-track"><div class="bar-fill decree-period" data-width="100"><span class="bar-value">8,410 ↑</span></div></div>
+          </div>
+        </div>
+        <div class="chart-decree-marker">
+          <div class="decree-marker-line"></div>
+          <span class="decree-marker-text">Decree 147 effective December 25, 2024 — gradient bars indicate post-decree period</span>
+        </div>
+      </div>
+
+      <p>Interestingly, only a tiny fraction of content restriction came from formal government requests, peaking at 24 in the first half of 2025 <cite>(Meta, 2025b)</cite> — suggesting that Facebook adopted a proactive rather than reactive compliance approach.</p>
+
+      <p>These compliance patterns exemplify <span class="tooltip-wrap">digital sovereignty<span class="tooltip-box">Defined as the state's efforts to control digital platforms through data localization, technological innovations, and regulations (Glasze et al., 2022, as cited in Su & Tang, 2023).</span></span>, defined as the state's efforts to control digital platforms through data localization, innovations in technology or infrastructure, and regulations <cite>(Glasze et al., 2022, as cited in Su & Tang, 2023)</cite>. Vietnam's efforts to assert its digital sovereignty through Decree 147 are consistent with the global pattern regarding platform regulation <cite>(Su & Tang, 2023)</cite>. In their study of the TikTok ban in India, Kumar and Thussu <cite>(2023)</cite> also support this assertion of state control by arguing that digital sovereignty shifts the power away from individuals as control over the digital landscape ultimately rests with the government. Although Facebook's content moderation practices during this period predominantly reflect Vietnam's assertion of digital sovereignty, its decision to release the anonymous commenting feature just a few months prior to Decree 147 reveals the complexity of its compliance behavior.</p>
+
+      <p>The ability to comment anonymously on someone's post in community groups became available in Vietnam in 2024, aiming to address user privacy concerns by building upon Facebook's anonymous posting feature introduced in 2017 <cite>(Vietnam.vn, 2024)</cite>. Once enabled by group admins, members can engage in anonymous participation through posting, commenting, and reacting using their nicknames and randomly assigned avatars instead of their real names and profile photos <cite>(Meta, n.d.)</cite>. Despite being able to participate anonymously, group admins, moderators, and Facebook still have access to users' profile names and photos <cite>(Meta, n.d.)</cite>. Such access is now extended to state authorities due to Decree 147's requirements on user verification and on-demand data disclosure, effectively eliminating state-level anonymity for Vietnamese users.</p>
+
+      <p>Competing stakeholder pressures from users and state authorities expose the limits of Facebook's neutrality. In their study on TikTok's data policy, Su and Tang <cite>(2023)</cite> support this observation, arguing that complete platform neutrality is "an illusion in practice." With Facebook unable to remain neutral and state-level anonymity eliminated, the ways in which Vietnamese users engage with the platform are likely to be redefined.</p>
+
+      <!-- Frameworks -->
+      <div class="framework-grid">
+        <div class="framework-card">
+          <div class="framework-card-title">Digital Sovereignty</div>
+          <div class="framework-card-source">Kumar & Thussu (2023); Su & Tang (2023)</div>
+          <p>Explains Vietnam's motivation — the state asserting territorial control over digital platforms. Platforms' existence in a market is determined by state-platform relations, not user interactions.</p>
+        </div>
+        <div class="framework-card">
+          <div class="framework-card-title">Platform Neutrality as Illusion</div>
+          <div class="framework-card-source">Su & Tang (2023)</div>
+          <p>Facebook navigated competing pressures from users seeking privacy and the state demanding identification simultaneously — complete neutrality was never possible.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- USER BEHAVIOR -->
+    <section id="user-behavior" class="section">
+      <h2 class="section-title">Differential Implications for Vietnamese Users</h2>
+
+      <p>Decree 147's core provisions for social media, especially compulsory user verification and on-demand data disclosure, are likely to lead to differential behavioral responses for Vietnamese Facebook users. For users who engage in sensitive expression, Decree 147 can create conditions for a <span class="tooltip-wrap">chilling effect<span class="tooltip-box">The deterrence of lawful behavior through awareness of surveillance or potential legal consequences — people modify their behavior not because they have been punished, but because they know they could be (Schauer, 1978, as cited in Penney, 2017).</span></span>, which deters them from "exercising their rights" or participating in lawful internet activities out of fear and uncertainty about state identification and potential legal consequences <cite>(Schauer, 1978, as cited in Penney, 2017)</cite>.</p>
+
+      <p>In the case of Facebook, users may become less willing to participate in groups around civic or community topics or express their opinions about public affairs and government policies, either publicly or anonymously, although these activities are permitted by the law. Although these changes in user behavior on Facebook in Vietnam have not been systematically documented, the implications of the chilling effect were evident in the case of Korea when it implemented a real-name verification requirement for online platforms in 2012. Being uncertain about what constituted an illegal post, prospective participants decided to refrain from posting altogether for fear of disciplinary measures <cite>(Association for Progressive Communications, 2012)</cite>.</p>
+
+      <p>The chilling effect, however, does not apply to everyone. Many people supported user verification and considered it necessary to combat scams, fake accounts, and online harassment <cite>(VnExpress, 2024, comment section)</cite>. If properly implemented according to its stated purposes, Decree 147 can create a safer cyberspace for users by reducing anonymity-enabled harassment, increasing trust in information encountered on social media, and encouraging more responsible online conduct.</p>
+
+      <div class="limitation-box">
+        <p><strong>Note on evidence:</strong> Systematic empirical documentation of post-Decree 147 behavioral changes on Facebook in Vietnam remains limited given the decree's recent implementation (December 2024). The analysis above represents analytical implications derived from the decree's provisions and comparative cases rather than measured outcomes.</p>
+      </div>
+
+      <h3 class="subsection-title">Practical Suggestions for Navigation</h3>
+
+      <p>Given these possible contrasting implications of Decree 147, the following suggestions offer Vietnamese users practical guidance on how to navigate Facebook under the current regulatory framework.</p>
+
+      <div class="suggestions-grid">
+        <div class="suggestion-card">
+          <div class="suggestion-header">
+            <div class="suggestion-number">1</div>
+            <div class="suggestion-title-wrap">
+              <div class="suggestion-title">Understand the Social vs. State Anonymity Distinction</div>
+            </div>
+          </div>
+          <div class="suggestion-body">
+            <p>While anonymous participation in community groups conceals identities from other users, Facebook and state authorities still have access to verified identity data. Users should decide what to express on the platform under the assumption that their identities are traceable by authorities — regardless of whether they use the anonymous commenting feature.</p>
+            <div class="suggestion-source">Grounded in: Government of Vietnam (2024, Article 23, Clause 3e); Meta (n.d.)</div>
+          </div>
+        </div>
+
+        <div class="suggestion-card">
+          <div class="suggestion-header">
+            <div class="suggestion-number">2</div>
+            <div class="suggestion-title-wrap">
+              <div class="suggestion-title">Know Decree 147's Content Removal Thresholds</div>
+            </div>
+          </div>
+          <div class="suggestion-body">
+            <p>Accounts posting illegal content at least 5 times within 30 days or 10 times within 90 days face suspension of between 7 and 30 days. Understanding these regulatory boundaries can help users make more informed decisions about their posting behavior and anticipate consequences before they occur.</p>
+            <div class="suggestion-source">Grounded in: Government of Vietnam (2024, Article 23, Clause 5b)</div>
+          </div>
+        </div>
+
+        <div class="suggestion-card">
+          <div class="suggestion-header">
+            <div class="suggestion-number">3</div>
+            <div class="suggestion-title-wrap">
+              <div class="suggestion-title">Be Aware of Your Data Storage Obligations</div>
+            </div>
+          </div>
+          <div class="suggestion-body">
+            <p>Platforms like Facebook are required to store users' full names, dates of birth, phone numbers, or personal identification numbers. Understanding which data can be accessed by authorities enables users to better assess their risk when deciding what to post, comment, and share.</p>
+            <div class="suggestion-source">Grounded in: Government of Vietnam (2024, Article 23, Clause 3dd)</div>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:20px;">Ultimately, being informed of the limits of anonymity, content removal thresholds, and the platform's data storage obligations is essential for Vietnamese users to navigate Facebook more consciously and safely given Vietnam's evolving regulatory landscape.</p>
+    </section>
+
+    <!-- REFLECTION -->
+    <section id="reflection" class="section">
+      <h2 class="section-title">Limitations and Insights</h2>
+
+      <p>The process of conducting this case study presents several challenges. Given Decree 147's recent implementation, peer-reviewed literature and empirical data on its direct implications remain limited. The section on Facebook's compliance behavior, as a result, primarily relies on Facebook's transparency reports, domestic news articles, and relevant theoretical frameworks, all of which may not fully reflect the relationship dynamics between the Vietnamese government and the platform.</p>
+
+      <p>Despite documenting the volume of restricted content and formal government requests, Facebook's transparency reports do not disclose how the company has internally adjusted its content moderation practices in compliance with Decree 147. Additionally, the validity of sources used to analyze possible implications on user behavior could be challenged, particularly the use of the comment section to document people's approval for identity verification.</p>
+
+      <p>Despite these limitations, this case study offers valuable insights into the evolution of Vietnam's internet regulatory framework, the country's increasing assertion of digital sovereignty over platform neutrality, and the ways in which users potentially adapt their behavior to navigate this shifting environment.</p>
+    </section>
+
+    <!-- REFERENCES -->
+    <section id="references" class="section">
+      <h2 class="section-title">Sources</h2>
+
+      <ul class="reference-list">
+        <li class="reference-item">Association for Progressive Communications. (2012, September 7). <em>Victory for freedom of expression in South Korea.</em> <a href="https://www.apc.org/en/news/victory-freedom-expression-south-korea" target="_blank">https://www.apc.org/en/news/victory-freedom-expression-south-korea</a></li>
+        <li class="reference-item">Government of Vietnam. (2013). <em>Decree No. 72/2013/ND-CP on the management, provision and use of internet services and online information</em> [Government Decree]. WIPO Lex. <a href="https://www.wipo.int/wipolex/en/legislation/details/19110" target="_blank">https://www.wipo.int/wipolex/en/legislation/details/19110</a></li>
+        <li class="reference-item">Government of Vietnam. (2018). <em>Law on Cybersecurity No. 24/2018/QH14</em> [National Law]. National Assembly of Vietnam. <a href="https://economica.vn/Content/files/LAW%20%26%20REG/Law%20on%20Cyber%20Security%202018.pdf" target="_blank">https://economica.vn/Content/files/LAW%20%26%20REG/Law%20on%20Cyber%20Security%202018.pdf</a></li>
+        <li class="reference-item">Government of Vietnam. (2024). <em>Decree No. 147/2024/ND-CP on the management, provision, and use of internet services and cyber information.</em> <a href="https://www.qtsc.com.vn/uploads/files/2024/12/30/147_2024_ND-CP_636187-eng.pdf" target="_blank">https://www.qtsc.com.vn/uploads/files/2024/12/30/147_2024_ND-CP_636187-eng.pdf</a></li>
+        <li class="reference-item">Kumar, A., & Thussu, D. (2023). Media, digital sovereignty and geopolitics: The case of the TikTok ban in India. <em>Media, Culture & Society, 45</em>(8), 1583–1599. <a href="https://doi.org/10.1177/01634437231174351" target="_blank">https://doi.org/10.1177/01634437231174351</a></li>
+        <li class="reference-item">Meta. (2025a). <em>Content restrictions based on local law: Vietnam.</em> Meta Transparency Center. <a href="https://transparency.meta.com/reports/content-restrictions/country/VN/" target="_blank">https://transparency.meta.com/reports/content-restrictions/country/VN/</a></li>
+        <li class="reference-item">Meta. (2025b). <em>Government requests for user data: Vietnam.</em> Meta Transparency Center. <a href="https://transparency.meta.com/reports/government-data-requests/country/VN/" target="_blank">https://transparency.meta.com/reports/government-data-requests/country/VN/</a></li>
+        <li class="reference-item">Meta. (n.d.). <em>Participate anonymously in a Facebook group.</em> Facebook Help Centre. <a href="https://www.facebook.com/help/832270967369626" target="_blank">https://www.facebook.com/help/832270967369626</a></li>
+        <li class="reference-item">Penney, J. W. (2017). Internet surveillance, regulation, and chilling effects online: A comparative case study. <em>Internet Policy Review, 6</em>(2). <a href="https://doi.org/10.14763/2017.2.692" target="_blank">https://doi.org/10.14763/2017.2.692</a></li>
+        <li class="reference-item">Su, C., & Tang, W. (2023). Data sovereignty and platform neutrality – A comparative study on TikTok's data policy. <em>Global Media and China, 8</em>(1), 57–71. <a href="https://doi.org/10.1177/20594364231154340" target="_blank">https://doi.org/10.1177/20594364231154340</a></li>
+        <li class="reference-item">Thanh Niên. (2024). <em>Tài khoản mạng xã hội phải xác thực bằng số điện thoại mới được viết bài</em> [Social media accounts must verify by phone number before posting]. Báo Thanh Niên. <a href="https://thanhnien.vn/tai-khoan-mang-xa-hoi-phai-xac-thuc-bang-so-dien-thoai-moi-duoc-viet-bai-185241112091705944.htm" target="_blank">https://thanhnien.vn/…</a></li>
+        <li class="reference-item">Vietnam.vn. (2024, September 16). Facebook launches "anonymous commenting" feature to help protect personal information. <em>Vietnam.Vn.</em> <a href="https://www.vietnam.vn/en/facebook-ra-mat-tinh-nang-binh-luan-an-danh-giup-bao-mat-thong-tin-ca-nhan" target="_blank">https://www.vietnam.vn/…</a></li>
+        <li class="reference-item">VnExpress. (2024). <em>Người dùng mạng xã hội bắt đầu phải xác thực bằng số điện thoại</em> [Social media users begin mandatory phone number verification]. <a href="https://vnexpress.net/nghi-dinh-ve-xac-thuc-tai-khoan-mang-xa-hoi-co-hieu-luc-4831677.html" target="_blank">https://vnexpress.net/…</a></li>
+        <li class="reference-item">Voice of America. (2024a). Analysts say Vietnamese decree deepens control over social media. <em>Voice of America.</em> <a href="https://www.voanews.com/a/analysts-say-vietnamese-decree-deepens-control-over-social-media/7879931.html" target="_blank">https://www.voanews.com/…</a></li>
+        <li class="reference-item">Voice of America. (2024b, December 25). Sweeping Vietnam internet law comes into force. <em>Voice of America.</em> <a href="https://www.voanews.com/a/sweeping-vietnam-internet-law-comes-into-force/7913333.html" target="_blank">https://www.voanews.com/…</a></li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progress-bar').style.width = progress + '%';
+
+    // Back to top
+    const btn = document.getElementById('back-top');
+    if (scrollTop > 400) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+
+    // Active nav
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    sections.forEach((section, i) => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= 120 && rect.bottom >= 120) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        if (navLinks[i]) navLinks[i].classList.add('active');
+      }
+    });
+  });
+
+  // Intersection observer for section animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate bars when compliance section visible
+        if (entry.target.id === 'compliance') animateBars();
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+  // Bar chart animation
+  function animateBars() {
+    const bars = document.querySelectorAll('.bar-fill');
+    bars.forEach(bar => {
+      const targetWidth = bar.dataset.width + '%';
+      setTimeout(() => { bar.style.width = targetWidth; }, 200);
+    });
+  }
+
+  // Cluster toggle
+  function toggleCluster(header) {
+    const body = header.nextElementSibling;
+    const toggle = header.querySelector('.cluster-toggle');
+    body.classList.toggle('open');
+    toggle.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
